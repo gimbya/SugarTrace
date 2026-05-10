@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SugarTrace — Diabetes Health Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <a href="#home" class="nav-logo" onclick="showPage('home')">
+      <span class="logo-drop">✦</span> SugarTrace
+    </a>
+    <div class="nav-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('tracker')">Tracker</a>
+      <a href="#" onclick="showPage('lifestyle')">Lifestyle</a>
+      <a href="#" onclick="showPage('dashboard')">Dashboard</a>
+      <a href="#" onclick="showPage('education')">Learn</a>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <span class="toggle-icon">☽</span>
+    </button>
+    <button class="nav-hamburger" id="hamburger">☰</button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#" onclick="showPage('home'); closeMobileMenu()">Home</a>
+    <a href="#" onclick="showPage('tracker'); closeMobileMenu()">Tracker</a>
+    <a href="#" onclick="showPage('lifestyle'); closeMobileMenu()">Lifestyle</a>
+    <a href="#" onclick="showPage('dashboard'); closeMobileMenu()">Dashboard</a>
+    <a href="#" onclick="showPage('education'); closeMobileMenu()">Learn</a>
+  </div>
+
+  <!-- ══════════════════════════════════ PAGE: HOME ══════════════════════════════════ -->
+  <section class="page active" id="page-home">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-bg-orbs">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+      </div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Your personal diabetes companion</p>
+        <h1 class="hero-title">Live Well.<br/><em>Trace Smart.</em></h1>
+        <p class="hero-sub">SugarTrace helps you monitor blood glucose, track your lifestyle, and understand your health — all in one beautiful, intuitive platform.</p>
+        <div class="hero-cta">
+          <button class="btn-primary" onclick="showPage('tracker')">Start Tracking</button>
+          <button class="btn-ghost" onclick="showPage('education')">Learn About Diabetes</button>
+        </div>
+      </div>
+      <div class="hero-card-float">
+        <div class="float-card">
+          <div class="float-stat">
+            <span class="stat-val" id="heroGlucose">98</span>
+            <span class="stat-unit">mg/dL</span>
+          </div>
+          <div class="stat-label">Blood Glucose</div>
+          <div class="stat-bar"><div class="stat-fill normal"></div></div>
+          <div class="stat-status normal-text">● Normal Range</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="section features-section">
+      <p class="section-eyebrow">Everything you need</p>
+      <h2 class="section-title">A complete picture of your health</h2>
+      <div class="features-grid">
+        <div class="feature-card" onclick="showPage('tracker')">
+          <div class="feat-icon">🩸</div>
+          <h3>Blood Sugar Tracker</h3>
+          <p>Log glucose readings with context — fasting, post-meal, bedtime. See trends at a glance.</p>
+          <span class="feat-link">Open Tracker →</span>
+        </div>
+        <div class="feature-card" onclick="showPage('lifestyle')">
+          <div class="feat-icon">🥗</div>
+          <h3>Diet & Lifestyle Log</h3>
+          <p>Record meals, exercise, sleep and stress. Understand how habits affect your readings.</p>
+          <span class="feat-link">Log Lifestyle →</span>
+        </div>
+        <div class="feature-card" onclick="showPage('dashboard')">
+          <div class="feat-icon">📊</div>
+          <h3>Visual Dashboard</h3>
+          <p>Beautiful charts and trend analysis that make your health data easy to understand.</p>
+          <span class="feat-link">View Dashboard →</span>
+        </div>
+        <div class="feature-card" onclick="showPage('education')">
+          <div class="feat-icon">📚</div>
+          <h3>Educational Hub</h3>
+          <p>Evidence-based information on diabetes prevention, management and healthy living.</p>
+          <span class="feat-link">Start Learning →</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Banner -->
+    <div class="stats-banner">
+      <div class="stat-item">
+        <span class="big-num">537M</span>
+        <span class="big-label">Adults with diabetes worldwide</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="big-num">80%</span>
+        <span class="big-label">Type 2 cases are preventable</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="big-num">2×</span>
+        <span class="big-label">Risk reduced with lifestyle changes</span>
+      </div>
+    </div>
+
+    <!-- Reminder / Quick Tips -->
+    <div class="section tips-section">
+      <p class="section-eyebrow">Daily reminders</p>
+      <h2 class="section-title">Small habits, big difference</h2>
+      <div class="tips-grid">
+        <div class="tip-card"><span class="tip-emoji">💧</span><p>Drink 8+ glasses of water daily to help regulate blood sugar.</p></div>
+        <div class="tip-card"><span class="tip-emoji">🚶</span><p>A 30-minute walk after meals can lower post-meal glucose by 20%.</p></div>
+        <div class="tip-card"><span class="tip-emoji">😴</span><p>Poor sleep raises cortisol, which increases blood sugar levels.</p></div>
+        <div class="tip-card"><span class="tip-emoji">🍽️</span><p>Eating at consistent times helps stabilize insulin response.</p></div>
+        <div class="tip-card"><span class="tip-emoji">📱</span><p>Log readings at the same time each day for the most accurate trends.</p></div>
+        <div class="tip-card"><span class="tip-emoji">🧘</span><p>Stress management reduces cortisol-driven blood sugar spikes.</p></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════ PAGE: TRACKER ══════════════════════════════════ -->
+  <section class="page" id="page-tracker">
+    <div class="page-header">
+      <p class="section-eyebrow">Blood Sugar</p>
+      <h1 class="page-title">Glucose Tracker</h1>
+      <p class="page-sub">Log your readings and monitor your blood sugar over time.</p>
+    </div>
+
+    <div class="tracker-layout">
+      <!-- Log Form -->
+      <div class="tracker-form-card card">
+        <h2>Log a Reading</h2>
+        <div class="form-group">
+          <label>Glucose Level (mg/dL)</label>
+          <input type="number" id="glucoseValue" placeholder="e.g. 98" min="20" max="600" />
+        </div>
+        <div class="form-group">
+          <label>Reading Type</label>
+          <div class="radio-group">
+            <label class="radio-pill"><input type="radio" name="readingType" value="Fasting" checked/><span>Fasting</span></label>
+            <label class="radio-pill"><input type="radio" name="readingType" value="Pre-meal"/><span>Pre-meal</span></label>
+            <label class="radio-pill"><input type="radio" name="readingType" value="Post-meal"/><span>Post-meal</span></label>
+            <label class="radio-pill"><input type="radio" name="readingType" value="Bedtime"/><span>Bedtime</span></label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Date & Time</label>
+          <input type="datetime-local" id="glucoseTime" />
+        </div>
+        <div class="form-group">
+          <label>Notes (optional)</label>
+          <textarea id="glucoseNotes" placeholder="e.g. Had a large breakfast, feeling slightly tired…" rows="3"></textarea>
+        </div>
+        <button class="btn-primary full-width" onclick="logGlucose()">Log Reading</button>
+      </div>
+
+      <!-- Right Panel -->
+      <div class="tracker-right">
+        <!-- Current Status -->
+        <div class="card status-card">
+          <h2>Current Status</h2>
+          <div class="gauge-wrap">
+            <div class="gauge">
+              <div class="gauge-label" id="gaugeValue">—</div>
+              <div class="gauge-sub" id="gaugeStatus">No reading yet</div>
+            </div>
+          </div>
+          <div class="range-legend">
+            <div class="range-item low"><span></span>Low &lt;70</div>
+            <div class="range-item normal"><span></span>Normal 70–140</div>
+            <div class="range-item high"><span></span>High 140–199</div>
+            <div class="range-item very-high"><span></span>Very High ≥200</div>
+          </div>
+        </div>
+
+        <!-- Recent Logs -->
+        <div class="card">
+          <div class="card-header-row">
+            <h2>Recent Readings</h2>
+            <button class="btn-small" onclick="clearGlucoseLogs()">Clear All</button>
+          </div>
+          <div id="glucoseLogList" class="log-list">
+            <p class="empty-state">No readings logged yet. Add your first one!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════ PAGE: LIFESTYLE ══════════════════════════════════ -->
+  <section class="page" id="page-lifestyle">
+    <div class="page-header">
+      <p class="section-eyebrow">Diet & Lifestyle</p>
+      <h1 class="page-title">Lifestyle Log</h1>
+      <p class="page-sub">Track meals, exercise, sleep, and stress to understand your patterns.</p>
+    </div>
+
+    <div class="lifestyle-tabs">
+      <button class="tab-btn active" onclick="switchTab('meal', this)">🍽 Meal</button>
+      <button class="tab-btn" onclick="switchTab('exercise', this)">🏃 Exercise</button>
+      <button class="tab-btn" onclick="switchTab('sleep', this)">😴 Sleep</button>
+      <button class="tab-btn" onclick="switchTab('stress', this)">🧘 Stress</button>
+    </div>
+
+    <!-- Meal Tab -->
+    <div class="tab-content active" id="tab-meal">
+      <div class="lifestyle-layout">
+        <div class="card">
+          <h2>Log a Meal</h2>
+          <div class="form-group">
+            <label>Meal Type</label>
+            <select id="mealType">
+              <option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>What did you eat?</label>
+            <textarea id="mealDescription" rows="3" placeholder="e.g. Oatmeal with berries, black coffee…"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Carbs (g, approx.)</label>
+              <input type="number" id="mealCarbs" placeholder="45" min="0" />
+            </div>
+            <div class="form-group">
+              <label>Calories (approx.)</label>
+              <input type="number" id="mealCalories" placeholder="350" min="0" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Date & Time</label>
+            <input type="datetime-local" id="mealTime" />
+          </div>
+          <button class="btn-primary full-width" onclick="logMeal()">Log Meal</button>
+        </div>
+        <div class="card">
+          <div class="card-header-row"><h2>Recent Meals</h2><button class="btn-small" onclick="clearLogs('mealLogList', 'mealLogs')">Clear</button></div>
+          <div id="mealLogList" class="log-list"><p class="empty-state">No meals logged yet.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exercise Tab -->
+    <div class="tab-content" id="tab-exercise">
+      <div class="lifestyle-layout">
+        <div class="card">
+          <h2>Log Exercise</h2>
+          <div class="form-group">
+            <label>Activity Type</label>
+            <select id="exerciseType">
+              <option>Walking</option><option>Running</option><option>Cycling</option><option>Swimming</option><option>Yoga</option><option>Weight Training</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Duration (min)</label>
+              <input type="number" id="exerciseDuration" placeholder="30" min="1" />
+            </div>
+            <div class="form-group">
+              <label>Intensity</label>
+              <select id="exerciseIntensity">
+                <option>Light</option><option>Moderate</option><option>Intense</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Date & Time</label>
+            <input type="datetime-local" id="exerciseTime" />
+          </div>
+          <div class="form-group">
+            <label>Notes</label>
+            <textarea id="exerciseNotes" rows="2" placeholder="How did you feel?"></textarea>
+          </div>
+          <button class="btn-primary full-width" onclick="logExercise()">Log Exercise</button>
+        </div>
+        <div class="card">
+          <div class="card-header-row"><h2>Recent Exercise</h2><button class="btn-small" onclick="clearLogs('exerciseLogList', 'exerciseLogs')">Clear</button></div>
+          <div id="exerciseLogList" class="log-list"><p class="empty-state">No exercise logged yet.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sleep Tab -->
+    <div class="tab-content" id="tab-sleep">
+      <div class="lifestyle-layout">
+        <div class="card">
+          <h2>Log Sleep</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Bedtime</label>
+              <input type="time" id="sleepBedtime" />
+            </div>
+            <div class="form-group">
+              <label>Wake Time</label>
+              <input type="time" id="sleepWake" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Sleep Quality</label>
+            <div class="radio-group">
+              <label class="radio-pill"><input type="radio" name="sleepQuality" value="Poor"/><span>Poor</span></label>
+              <label class="radio-pill"><input type="radio" name="sleepQuality" value="Fair" checked/><span>Fair</span></label>
+              <label class="radio-pill"><input type="radio" name="sleepQuality" value="Good"/><span>Good</span></label>
+              <label class="radio-pill"><input type="radio" name="sleepQuality" value="Excellent"/><span>Excellent</span></label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="sleepDate" />
+          </div>
+          <button class="btn-primary full-width" onclick="logSleep()">Log Sleep</button>
+        </div>
+        <div class="card">
+          <div class="card-header-row"><h2>Recent Sleep Logs</h2><button class="btn-small" onclick="clearLogs('sleepLogList', 'sleepLogs')">Clear</button></div>
+          <div id="sleepLogList" class="log-list"><p class="empty-state">No sleep logged yet.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stress Tab -->
+    <div class="tab-content" id="tab-stress">
+      <div class="lifestyle-layout">
+        <div class="card">
+          <h2>Log Stress Level</h2>
+          <div class="form-group">
+            <label>Stress Level: <span id="stressDisplay">5</span>/10</label>
+            <input type="range" id="stressLevel" min="1" max="10" value="5" oninput="document.getElementById('stressDisplay').textContent=this.value" class="range-input"/>
+          </div>
+          <div class="form-group">
+            <label>What caused your stress?</label>
+            <div class="radio-group flex-wrap">
+              <label class="radio-pill"><input type="radio" name="stressCause" value="Work"/><span>Work</span></label>
+              <label class="radio-pill"><input type="radio" name="stressCause" value="Family"/><span>Family</span></label>
+              <label class="radio-pill"><input type="radio" name="stressCause" value="Health"/><span>Health</span></label>
+              <label class="radio-pill"><input type="radio" name="stressCause" value="Financial"/><span>Financial</span></label>
+              <label class="radio-pill"><input type="radio" name="stressCause" value="Other" checked/><span>Other</span></label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="stressDate" />
+          </div>
+          <div class="form-group">
+            <label>Notes</label>
+            <textarea id="stressNotes" rows="2" placeholder="How are you feeling?"></textarea>
+          </div>
+          <button class="btn-primary full-width" onclick="logStress()">Log Stress</button>
+        </div>
+        <div class="card">
+          <div class="card-header-row"><h2>Recent Stress Logs</h2><button class="btn-small" onclick="clearLogs('stressLogList', 'stressLogs')">Clear</button></div>
+          <div id="stressLogList" class="log-list"><p class="empty-state">No stress logs yet.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════ PAGE: DASHBOARD ══════════════════════════════════ -->
+  <section class="page" id="page-dashboard">
+    <div class="page-header">
+      <p class="section-eyebrow">Analytics</p>
+      <h1 class="page-title">Your Dashboard</h1>
+      <p class="page-sub">Visual insights from all your logged data.</p>
+    </div>
+
+    <div class="dashboard-stats-row">
+      <div class="dash-stat-card card">
+        <div class="dash-icon">🩸</div>
+        <div class="dash-val" id="dashAvgGlucose">—</div>
+        <div class="dash-label">Avg Glucose (mg/dL)</div>
+      </div>
+      <div class="dash-stat-card card">
+        <div class="dash-icon">📋</div>
+        <div class="dash-val" id="dashTotalReadings">0</div>
+        <div class="dash-label">Total Readings</div>
+      </div>
+      <div class="dash-stat-card card">
+        <div class="dash-icon">🏃</div>
+        <div class="dash-val" id="dashExerciseSessions">0</div>
+        <div class="dash-label">Exercise Sessions</div>
+      </div>
+      <div class="dash-stat-card card">
+        <div class="dash-icon">😴</div>
+        <div class="dash-val" id="dashAvgSleep">—</div>
+        <div class="dash-label">Avg Sleep (hrs)</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="card chart-card wide">
+        <h2>Blood Glucose Trend</h2>
+        <canvas id="glucoseChart" height="100"></canvas>
+      </div>
+      <div class="card chart-card">
+        <h2>Reading Distribution</h2>
+        <canvas id="glucoseDoughnut" height="180"></canvas>
+      </div>
+      <div class="card chart-card">
+        <h2>Exercise This Week</h2>
+        <canvas id="exerciseChart" height="180"></canvas>
+      </div>
+      <div class="card chart-card wide">
+        <h2>Stress Levels Over Time</h2>
+        <canvas id="stressChart" height="100"></canvas>
+      </div>
+    </div>
+
+    <div class="card insights-card">
+      <h2>💡 Health Insights</h2>
+      <div id="insightsList" class="insights-list">
+        <p class="empty-state">Log some data to generate personalized insights.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════ PAGE: EDUCATION ══════════════════════════════════ -->
+  <section class="page" id="page-education">
+    <div class="page-header">
+      <p class="section-eyebrow">Knowledge Hub</p>
+      <h1 class="page-title">Learn About Diabetes</h1>
+      <p class="page-sub">Evidence-based information to help you understand, prevent, and manage diabetes.</p>
+    </div>
+
+    <!-- Search -->
+    <div class="edu-search-wrap">
+      <input type="text" id="eduSearch" placeholder="Search topics…" oninput="filterEduCards()" class="edu-search" />
+    </div>
+
+    <!-- Category Filters -->
+    <div class="edu-filters">
+      <button class="filter-btn active" onclick="filterEduCategory('all', this)">All</button>
+      <button class="filter-btn" onclick="filterEduCategory('basics', this)">Basics</button>
+      <button class="filter-btn" onclick="filterEduCategory('prevention', this)">Prevention</button>
+      <button class="filter-btn" onclick="filterEduCategory('management', this)">Management</button>
+      <button class="filter-btn" onclick="filterEduCategory('nutrition', this)">Nutrition</button>
+      <button class="filter-btn" onclick="filterEduCategory('complications', this)">Complications</button>
+    </div>
+
+    <div class="edu-grid" id="eduGrid">
+
+      <div class="edu-card" data-category="basics">
+        <div class="edu-tag basics">Basics</div>
+        <h3>What is Diabetes?</h3>
+        <p>Diabetes is a chronic condition where the body cannot properly regulate blood glucose. There are three main types: Type 1, Type 2, and Gestational diabetes.</p>
+        <div class="edu-expand" onclick="toggleEdu(this)">
+          <span class="expand-btn">Read more ↓</span>
+          <div class="edu-detail">
+            <p><strong>Type 1:</strong> An autoimmune condition where the pancreas produces little or no insulin. Requires insulin therapy.</p>
+            <p><strong>Type 2:</strong> The most common form. The body either doesn't produce enough insulin or doesn't use it effectively. Strongly linked to lifestyle factors.</p>
+            <p><strong>Gestational:</strong> Develops during pregnancy and usually resolves after birth, but increases future Type 2 risk.</p>
+            <p><strong>Normal blood sugar ranges:</strong> Fasting: 70–99 mg/dL | 2 hrs post-meal: &lt;140 mg/dL</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-card" data-category="basics">
+        <div class="edu-tag basics">Basics</div>
+        <h3>Recognizing Symptoms</h3>
+        <p>Early recognition of diabetes symptoms can prevent serious complications. Know what to watch for.</p>
+        <div class="edu-expand" onclick="toggleEdu(this)">
+          <span class="expand-btn">Read more ↓</span>
+          <div class="edu-detail">
+            <p><strong>Common symptoms include:</strong></p>
+            <ul>
+              <li>Frequent urination, especially at night</li>
+              <li>Excessive thirst and dry mouth</li>
+              <li>Unexplained weight loss</li>
+              <li>Fatigue and low energy</li>
+              <li>Blurred vision</li>
+              <li>Slow-healing wounds</li>
+              <li>Tingling or numbness in hands/feet</li>
+            </ul>
+            <p>Many people with Type 2 diabetes have no symptoms for years. Regular screening is critical.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-card" data-category="prevention">
+        <div class="edu-tag prevention">Prevention</div>
+        <h3>Preventing Type 2 Diabetes</h3>
+        <p>Up to 80% of Type 2 diabetes cases can be prevented or delayed with lifestyle changes. Start today.</p>
+        <div class="edu-expand" onclick="toggleEdu(this)">
+          <span class="expand-btn">Read more ↓</span>
+          <div class="edu-detail">
+            <p><strong>Key prevention strategies:</strong></p>
+            <ul>
+              <li>Lose 5–7% of body weight if overweight</li>
+              <li>Exercise at least 150 minutes per week</li>
+              <li>Reduce processed sugars and refined carbs</li>
+              <li>Eat more fiber, vegetables, and whole grains</li>
+              <li>Quit smoking — it increases insulin resistance</li>
+              <li>Limit alcohol consumption</li>
+              <li>Manage stress through mindfulness or therapy</li>
+            </ul>
+            <p>The Diabetes Prevention Program study showed lifestyle intervention reduced Type 2 diabetes incidence by 58%.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-card" data-category="prevention">
+        <div class="edu-tag prevention">Prevention</div>
+        <h3>Understanding Risk Factors</h3>
+        <p>Know your risk factors so you can take proactive steps to protect your health.</p>
+        <div class="edu-expand" onclick="toggleEdu(this)">
+          <span class="expand-btn">Read more ↓</span>
+          <div class="edu-detail">
+            <p><strong>Non-modifiable risks:</strong> Family history, age (45+), ethnicity (higher risk in South Asian, African, Hispanic populations).</p>
+            <p><strong>Modifiable risks:</strong> Obesity, physical inactivity, poor diet, high blood pressure, high cholesterol, smoking, history of gestational diabetes or PCOS.</p>
+            <p><strong>Prediabetes:</strong> Fasting glucose of 100–125 mg/dL means you're at high risk. This is reversible with lifestyle changes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-card" data-category="management">
+        <div class="edu-tag management">Management</div>
+        <h3>Blood Sugar Monitoring</h3>
+        <p>Regular monitoring is the cornerstone of effective diabetes management. Here's what you need to know.</p>
+        <div class="edu-expand" onclick="toggleEdu(this)">
+          <span class="expand-btn">Read more ↓</span>
+          <div class="edu-detail">
+            <p><strong>Target ranges (general guidance):</strong></p>
+            <ul>
+              <li>Fasting (morning): 80–130 mg/dL</li>
+              <li>2 hours after meals: &lt;180 mg/dL</li>
+              <li>Bedtime: 100–140 mg/dL</li>
+            </ul>
+            <p><strong>HbA1c:</strong> A 3-month average blood sugar test. Target is typically below 7% for most people with diabetes.</p>
+            <p><strong>How often to check:</strong> Varies by type and treatment. Discuss frequency with your doctor. Always log your readings!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-card" data-category="management">
+        <div class="edu-tag management">Management</div>
+        <h3>Medication & Insulin</h3>
+        <p>Understanding how medications work helps you take them effectively and recognize side effects.</p>
+        <div class="edu-expand" onclick="toggleEdu(this)">
+          <span class="expand-btn">Read more ↓</span>
+          <div class="edu-detail">
+            <p><strong>Oral medications</strong> (Type 2): Metformin is most common — reduces liver glucose production. Others include sulfonylureas, DPP-4 inhibitors, SGLT-2 inhibitors.</p>
+            <p><strong>Insulin types:</strong> Rapid-acting (meal-time), short-acting, intermediate, long-acting (basal). Always follow your prescribed regimen.</p>
+            <p><strong>Never stop medication</strong> without consulting your doctor, even if your blood sugar looks normal.</p>
+            <p><strong>Side effects to watch:</strong> Hypoglycemia (shakiness, sweating, confusion) is a medical emergency — keep glucose tablets handy.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-card" data-category="nutrition">
+        <div class="edu-tag nutrition">Nutrition</div>
+        <h3>The Diabetic Diet</h3>
+        <p>There's no single "diabetes diet" — but research shows clear patterns that support blood sugar control.</p>
+        <div class="edu-expand" onclick="toggleEdu(this)">
+          <span class="expand-btn">Read more ↓</span>
+          <div class="edu-detail">
+            <p><strong>Best foods:</strong> Non-starchy vegetables, whole grains (brown rice, oats), legumes, lean protein, nuts and seeds, berries.</p>
+            <p><strong>Foods to limit:</strong> Sugary drinks (even juice), white bread/rice/pasta, processed snacks, fried foods, high-fat dairy.</p>
+            <p><strong>Plate method:</strong> Fill half your plate with non-starchy vegetables, a quarter with lean protein, and a quarter with whole grains.</p>
+            <p><strong>Glycemic Index (GI):</strong> Low-GI foods cause slower blood sugar rises. Choose oats over cornflakes, sweet potato over white potato.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-card" data-category="nutrition">
+        <div class="edu-tag nutrition">Nutrition</div>
+        <h3>Carb Counting Basics</h3>
+        <p>Carbohydrates raise blood glucose the most. Learning to count carbs is a powerful management tool.</p>
+        <div class="edu-expand" onclick="toggleEdu(this)">
+          <span class="expand-btn">Read more ↓</span>
+          <div class="edu-detail">
+            <p><strong>Why carbs matter:</strong> All carbs — sugars, starches, and fiber — affect blood sugar, though fiber is digested slowly.</p>
+            <p><strong>Typical targets:</strong> 45–60g carbs per meal, 15–30g per snack. Your doctor may set different goals.</p>
+            <p><strong>Tips:</strong> Read nutrition labels, measure portions, track in apps. Net carbs = Total carbs − Fiber.</p>
+            <p><strong>1 serving of carbs</strong> = 15g. Examples: 1 slice bread, ½ cup cooked rice, 1 small apple, ¾ cup cereal.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-card" data-category="complications">
+        <div class="edu-tag complications">Complications</div>
+        <h3>Long-Term Complications</h3>
+        <p>Uncontrolled diabetes can lead to serious complications. Early management prevents most of them.</p>
+        <div class="edu-expand" onclick="toggleEdu(this)">
+          <span class="expand-btn">Read more ↓</span>
+          <div class="edu-detail">
+            <p><strong>Cardiovascular disease:</strong> 2–4× higher risk. Manage BP, cholesterol, and glucose to protect your heart.</p>
+            <p><strong>Neuropathy:</strong> Nerve damage causing tingling, pain, or numbness — most common in feet. Daily foot checks are essential.</p>
+            <p><strong>Nephropathy:</strong> Kidney damage. Monitor urine protein and creatinine levels regularly.</p>
+            <p><strong>Retinopathy:</strong> Eye damage that can cause blindness. Annual dilated eye exams are essential.</p>
+            <p><strong>Prevention:</strong> Keeping HbA1c, blood pressure and cholesterol within targets dramatically reduces all complication risks.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-card" data-category="complications">
+        <div class="edu-tag complications">Complications</div>
+        <h3>Hypoglycemia: Low Blood Sugar</h3>
+        <p>Blood sugar below 70 mg/dL requires immediate action. Know how to recognize and treat it.</p>
+        <div class="edu-expand" onclick="toggleEdu(this)">
+          <span class="expand-btn">Read more ↓</span>
+          <div class="edu-detail">
+            <p><strong>Symptoms:</strong> Shakiness, sweating, rapid heartbeat, dizziness, irritability, confusion, pale skin.</p>
+            <p><strong>The 15-15 Rule:</strong> Eat 15g of fast-acting carbs (4 glucose tablets, ½ cup juice, regular soda). Wait 15 minutes and recheck.</p>
+            <p><strong>Severe hypoglycemia</strong> (unconsciousness) requires a glucagon injection or emergency services.</p>
+            <p><strong>Prevention:</strong> Don't skip meals, carry fast-acting carbs, check blood sugar before exercise, alcohol use, and driving.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Quiz Section -->
+    <div class="card quiz-card">
+      <h2>🧠 Quick Knowledge Check</h2>
+      <p class="quiz-sub">Test what you know about diabetes management.</p>
+      <div id="quizArea"></div>
+      <button class="btn-primary" onclick="loadQuiz()" id="quizStartBtn">Start Quiz</button>
+    </div>
+
+  </section>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <p>SugarTrace © 2026 · <em>Not a medical device — always consult your healthcare provider.</em></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
